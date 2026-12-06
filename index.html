@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b40">
+  <meta name="description" content="Overhead crane operations, safety and equipment document library.">
+  <title>Overhead Crane | Document Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #162b3b;
+      --muted: #647789;
+      --navy: #102b40;
+      --blue: #176b87;
+      --gold: #f0b84b;
+      --paper: #fff;
+      --line: #e2e9ee;
+      --shadow: 0 18px 48px rgba(13, 37, 55, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f4f7f9;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .hero {
+      min-height: 390px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      background: #102b40 url("WhatsApp%20Image%202026-10-08%20at%205.04.36%20PM.jpeg") center 48% / cover no-repeat;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8, 28, 43, .94) 0%, rgba(10, 39, 57, .78) 48%, rgba(8, 30, 45, .35) 100%), linear-gradient(0deg, rgba(7, 24, 37, .25), transparent 55%);
+    }
+    .topbar, .hero-content, main, footer { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: absolute; z-index: 1; inset: 0 0 auto; height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.2); }
+    .brand { display: flex; align-items: center; gap: 12px; color: white; text-decoration: none; font-weight: 750; letter-spacing: .02em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.5); border-radius: 10px; color: var(--gold); font-size: 19px; }
+    .top-link { color: rgba(255,255,255,.9); text-decoration: none; font-size: .9rem; }
+    .top-link:hover { color: var(--gold); }
+    .hero-content { position: relative; z-index: 1; padding-top: 70px; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; margin: 0 0 16px; color: #ffcf6d; font-size: .78rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--gold); }
+    h1 { max-width: 700px; margin: 0; font-size: clamp(2.4rem, 5vw, 4.3rem); line-height: 1.04; letter-spacing: -.045em; }
+    .hero-copy { max-width: 590px; margin: 20px 0 0; color: rgba(255,255,255,.8); font-size: 1.06rem; }
+    main { padding: 48px 0 70px; }
+    .intro-row { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); letter-spacing: -.03em; }
+    .section-copy { margin: 7px 0 0; color: var(--muted); }
+    .count { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    .toolbar { display: flex; gap: 12px; margin-bottom: 24px; }
+    .search-wrap { position: relative; flex: 1; }
+    .search-icon { position: absolute; top: 50%; left: 16px; transform: translateY(-50%); color: #8193a1; font-size: 1.1rem; pointer-events: none; }
+    .search { width: 100%; height: 50px; border: 1px solid var(--line); border-radius: 10px; padding: 0 16px 0 44px; background: white; color: var(--ink); font: inherit; outline: none; box-shadow: 0 4px 14px rgba(20,50,70,.035); }
+    .search:focus { border-color: #6ea6b9; box-shadow: 0 0 0 3px rgba(23,107,135,.12); }
+    .document-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .document-card { display: flex; flex-direction: column; min-height: 220px; padding: 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: 0 5px 18px rgba(20,50,70,.045); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .document-card:hover { transform: translateY(-3px); border-color: #c7d7e0; box-shadow: var(--shadow); }
+    .card-top { display: flex; align-items: start; gap: 14px; }
+    .pdf-icon { flex: 0 0 46px; width: 46px; height: 52px; display: grid; place-items: center; border-radius: 10px; background: #fff1ef; color: #c64a3b; font-size: .74rem; font-weight: 850; letter-spacing: .03em; }
+    .document-card h3 { margin: 2px 0 6px; font-size: 1.08rem; line-height: 1.35; letter-spacing: -.015em; }
+    .document-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .tag { display: inline-flex; margin-top: 14px; padding: 5px 9px; border-radius: 999px; background: #edf5f7; color: #27657a; font-size: .73rem; font-weight: 700; }
+    .card-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 20px; }
+    .button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--ink); text-decoration: none; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; transition: .15s ease; }
+    .button:hover { border-color: #adc5d1; background: #f6fafb; }
+    .button-primary { border-color: var(--navy); background: var(--navy); color: white; }
+    .button-primary:hover { border-color: #1b4964; background: #1b4964; }
+    .empty { grid-column: 1 / -1; padding: 38px 20px; border: 1px dashed #cbd6dd; border-radius: 12px; color: var(--muted); text-align: center; }
+    .note { display: flex; gap: 13px; align-items: flex-start; margin-top: 26px; padding: 17px 19px; border: 1px solid #e8dfc7; border-radius: 10px; background: #fffaf0; color: #69582f; font-size: .87rem; }
+    .note strong { color: #51421f; }
+    footer { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+    footer a { color: var(--blue); text-decoration: none; }
+    dialog { width: min(1000px, calc(100% - 28px)); height: min(86vh, 850px); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(5, 20, 31, .76); backdrop-filter: blur(3px); }
+    .viewer-head { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px 0 20px; background: white; }
+    .viewer-title { overflow: hidden; font-size: .94rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .viewer-controls { display: flex; align-items: center; gap: 8px; }
+    .viewer-controls a, .close-viewer { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 0 11px; border: 1px solid var(--line); border-radius: 7px; background: white; color: var(--ink); text-decoration: none; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+    .close-viewer { font-size: 1.1rem; }
+    .viewer-frame { display: block; width: 100%; height: calc(100% - 58px); border: 0; background: #e8edf0; }
+    @media (max-width: 700px) {
+      .topbar, .hero-content, main, footer { width: min(100% - 32px, 1160px); }
+      .hero { min-height: 360px; background-position: 58% center; }
+      .topbar { height: 68px; }
+      .top-link { font-size: .82rem; }
+      .hero-content { padding-top: 58px; }
+      main { padding: 34px 0 48px; }
+      .intro-row { align-items: start; flex-direction: column; gap: 5px; }
+      .document-grid { grid-template-columns: 1fr; }
+      .document-card { min-height: 205px; }
+      footer { flex-direction: column; gap: 5px; }
+      .viewer-controls a { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span><span>CRANE DOCUMENTS</span></a>
+      <a class="top-link" href="#library">Document library&nbsp; ↓</a>
+    </nav>
+    <div class="hero-content" id="top">
+      <p class="eyebrow">Operations · Safety · Equipment</p>
+      <h1>Overhead Crane<br>Resource Center</h1>
+      <p class="hero-copy">A central place for the procedures, equipment guidance and safety records that support responsible overhead crane operations.</p>
+    </div>
+  </header>
+
+  <main id="library">
+    <div class="intro-row">
+      <div>
+        <h2>Document library</h2>
+        <p class="section-copy">Browse and preview the available crane operation and safety documents.</p>
+      </div>
+      <span class="count" id="result-count" aria-live="polite"></span>
+    </div>
+    <div class="toolbar">
+      <label class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input class="search" id="search" type="search" placeholder="Search documents…" aria-label="Search documents">
+      </label>
+    </div>
+    <section class="document-grid" id="document-grid" aria-label="PDF documents"></section>
+    <aside class="note"><span aria-hidden="true">ⓘ</span><span><strong>Document control:</strong> Refer to the applicable site procedures and current approved revisions before carrying out any lifting activity. This library is provided for convenient access to the files stored in this repository.</span></aside>
+  </main>
+
+  <footer>
+    <span>Overhead Crane Resource Center</span>
+    <span>Documents hosted in <a href="https://github.com/Abdul-HSE01/ABUS-Overhead-Crane-RES-2">this repository</a></span>
+  </footer>
+
+  <dialog id="pdf-viewer" aria-label="PDF preview">
+    <div class="viewer-head">
+      <span class="viewer-title" id="viewer-title">PDF preview</span>
+      <div class="viewer-controls">
+        <a id="open-pdf" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <button class="close-viewer" id="close-viewer" type="button" aria-label="Close PDF preview">×</button>
+      </div>
+    </div>
+    <iframe class="viewer-frame" id="viewer-frame" title="PDF document preview"></iframe>
+  </dialog>
+
+  <script>
+    const documents = [
+      { name: "ABUS cranes Manual.pdf", title: "ABUS Cranes Manual", category: "Equipment manual", description: "Manufacturer guidance and reference information for ABUS crane equipment." },
+      { name: "AMSRE_Lifting_Authorization_Matrix.pdf", title: "Lifting Authorization Matrix", category: "Competency & authorization", description: "Authorization matrix for lifting activities and personnel responsibilities." },
+      { name: "MOP for Overhead Crane Operations.pdf", title: "Method of Procedure: Overhead Crane Operations", category: "Operating procedure", description: "Operational method and key steps for overhead crane activities." },
+      { name: "RA-OHC Operation.pdf", title: "Risk Assessment: Overhead Crane Operation", category: "Risk assessment", description: "Risk assessment reference for overhead crane operation and associated controls." },
+      { name: "Third Party Certificate.pdf", title: "Third-Party Certificate", category: "Inspection & certification", description: "Third-party certification document for equipment and compliance reference." }
+    ];
+    const grid = document.getElementById("document-grid");
+    const search = document.getElementById("search");
+    const resultCount = document.getElementById("result-count");
+    const dialog = document.getElementById("pdf-viewer");
+    const frame = document.getElementById("viewer-frame");
+    const openPdf = document.getElementById("open-pdf");
+    const encodePath = (name) => name.split("/").map(encodeURIComponent).join("/");
+    const rawUrl = (name) => `https://raw.githubusercontent.com/Abdul-HSE01/ABUS-Overhead-Crane-RES-2/main/${encodePath(name)}`;
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const filtered = documents.filter((doc) => `${doc.title} ${doc.category} ${doc.description} ${doc.name}`.toLowerCase().includes(query));
+      resultCount.textContent = `${filtered.length} ${filtered.length === 1 ? "document" : "documents"}`;
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="empty">No documents match your search. Try another keyword.</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map((doc) => {
+        const url = rawUrl(doc.name);
+        const safeTitle = doc.title.replaceAll('"', '&quot;');
+        return `<article class="document-card">
+          <div class="card-top"><div class="pdf-icon" aria-hidden="true">PDF</div><div><h3>${doc.title}</h3><p>${doc.description}</p><span class="tag">${doc.category}</span></div></div>
+          <div class="card-actions"><button class="button button-primary preview-button" type="button" data-url="${url}" data-title="${safeTitle}">▣ &nbsp;Preview PDF</button><a class="button" href="${url}" target="_blank" rel="noopener">Open ↗</a></div>
+        </article>`;
+      }).join("");
+      grid.querySelectorAll(".preview-button").forEach((button) => button.addEventListener("click", () => {
+        document.getElementById("viewer-title").textContent = button.dataset.title;
+        frame.src = button.dataset.url;
+        openPdf.href = button.dataset.url;
+        dialog.showModal();
+      }));
+    }
+    search.addEventListener("input", render);
+    document.getElementById("close-viewer").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => { frame.src = "about:blank"; });
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    render();
+  </script>
+</body>
+</html>
